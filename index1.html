@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adithyan U | Portfolio</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#09090b;
+      --card:rgba(18,18,20,0.78);
+      --border:rgba(255,255,255,0.08);
+      --text:#f4f4f5;
+      --muted:#a1a1aa;
+      --accent:#2dd4bf;
+      --shadow:0 0 35px rgba(45,212,191,0.08);
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+      overflow-x:hidden;
+      line-height:1.7;
+      background-image:
+      radial-gradient(circle at top left, rgba(45,212,191,0.08), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(45,212,191,0.05), transparent 30%);
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:92%;
+      max-width:1180px;
+      margin:auto;
+    }
+
+    section{
+      padding:90px 0;
+    }
+
+    .glass{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:30px;
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      box-shadow:var(--shadow);
+    }
+
+    .tag{
+      display:inline-block;
+      padding:8px 18px;
+      border-radius:999px;
+      border:1px solid rgba(45,212,191,0.35);
+      background:rgba(45,212,191,0.08);
+      color:var(--accent);
+      font-size:0.85rem;
+      font-weight:600;
+      margin-bottom:24px;
+      letter-spacing:0.5px;
+    }
+
+    h1{
+      font-size:4.5rem;
+      line-height:1;
+      margin-bottom:18px;
+    }
+
+    h2{
+      font-size:2.5rem;
+      margin-bottom:24px;
+      line-height:1.2;
+    }
+
+    h3{
+      color:var(--accent);
+      margin-bottom:12px;
+      font-size:1.2rem;
+    }
+
+    p{
+      color:var(--muted);
+      margin-bottom:16px;
+      font-size:1rem;
+    }
+
+    strong{
+      color:var(--text);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+    }
+
+    .hero-card{
+      display:grid;
+      grid-template-columns:250px 1fr;
+      gap:50px;
+      padding:50px;
+      align-items:center;
+    }
+
+    .hero-image{
+      display:flex;
+      justify-content:center;
+    }
+
+    .hero-image img{
+      width:230px;
+      height:290px;
+      object-fit:cover;
+      border-radius:20px;
+      border:2px solid rgba(45,212,191,0.25);
+      box-shadow:0 0 30px rgba(45,212,191,0.15);
+    }
+
+    .hero-content{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .hero-subtitle{
+      font-size:1.15rem;
+      color:#2dd4bf;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .location{
+      color:#d4d4d8;
+      margin-bottom:20px;
+    }
+
+    /* CONTACT BOX — Updated */
+
+    .contact-box{
+      margin-top:25px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .contact-item{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(45,212,191,0.1);
+      background:rgba(45,212,191,0.04);
+      text-decoration:none;
+      color:inherit;
+      transition:all 0.25s ease;
+      cursor:pointer;
+    }
+
+    .contact-item:hover{
+      border-color:rgba(45,212,191,0.45);
+      background:rgba(45,212,191,0.1);
+      box-shadow:0 0 18px rgba(45,212,191,0.18), 0 0 6px rgba(45,212,191,0.1);
+      transform:translateX(6px);
+    }
+
+    .contact-label{
+      color:#2dd4bf;
+      font-size:0.8rem;
+      font-weight:700;
+      letter-spacing:0.6px;
+      text-transform:uppercase;
+      min-width:72px;
+      flex-shrink:0;
+    }
+
+    .contact-value{
+      color:#f4f4f5;
+      font-size:0.92rem;
+      margin:0;
+      padding:0;
+    }
+
+    @media(max-width:768px){
+      .hero-card{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:30px;
+      }
+      .hero-image img{
+        width:200px;
+        height:250px;
+      }
+      .contact-box{
+        align-items:stretch;
+      }
+      .contact-item:hover{
+        transform:translateY(-3px);
+      }
+    }
+
+    /* PROJECTS */
+
+    .project-card{
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      gap:50px;
+      padding:45px;
+      align-items:center;
+      transition:box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-card:hover{
+      box-shadow:0 0 45px rgba(45,212,191,0.2), 0 8px 40px rgba(0,0,0,0.4);
+      transform:translateY(-4px);
+    }
+
+    .reverse{
+      grid-template-columns:1fr 1.1fr;
+    }
+
+    .project-image{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .project-image img{
+      width:100%;
+      max-height:520px;
+      object-fit:contain;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:#050505;
+      padding:10px;
+      transition:transform 0.4s ease;
+    }
+
+    .project-card:hover .project-image img{
+      transform:scale(1.03);
+    }
+
+    .tech-stack{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:22px 0 28px;
+    }
+
+    .tech-stack span{
+      background:rgba(45,212,191,0.08);
+      border:1px solid rgba(45,212,191,0.28);
+      color:var(--accent);
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:0.84rem;
+      font-weight:600;
+    }
+
+    ul{
+      padding-left:18px;
+      color:var(--muted);
+    }
+
+    li{
+      margin-bottom:18px;
+    }
+
+    /* BEACON GRID */
+
+    .beacon-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      align-items:center;
+    }
+
+    .beacon-grid img{
+      width:100%;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.06);
+      background:#000;
+      object-fit:contain;
+      padding:8px;
+      transition:transform 0.4s ease;
+    }
+
+    .project-card:hover .beacon-grid img{
+      transform:scale(1.03);
+    }
+
+    .beacon-grid img:first-child{
+      grid-column:1 / span 2;
+      height:auto;
+      max-height:340px;
+      object-fit:contain;
+      display:block;
+      margin:auto;
+      padding:18px;
+    }
+
+    .beacon-grid img:nth-child(2),
+    .beacon-grid img:nth-child(3){
+      height:auto;
+      max-height:320px;
+      object-fit:contain;
+      padding:10px;
+    }
+
+    /* CLICKABLE IMAGE LINKS */
+
+    .img-link{
+      display:block;
+      cursor:pointer;
+    }
+
+    .img-link img{
+      transition:transform 0.4s ease;
+    }
+
+    .project-card:hover .img-link img{
+      transform:scale(1.03);
+    }
+
+    /* CYBERPUNK BUTTONS */
+
+    .btn-group{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:28px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:11px 22px;
+      border-radius:10px;
+      border:1.5px solid rgba(45,212,191,0.5);
+      background:rgba(45,212,191,0.07);
+      color:var(--accent);
+      font-size:0.88rem;
+      font-weight:700;
+      letter-spacing:0.5px;
+      text-decoration:none;
+      cursor:pointer;
+      transition:all 0.25s ease;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:rgba(45,212,191,0.08);
+      opacity:0;
+      transition:opacity 0.25s ease;
+    }
+
+    .btn:hover{
+      border-color:rgba(45,212,191,0.9);
+      background:rgba(45,212,191,0.14);
+      box-shadow:0 0 20px rgba(45,212,191,0.35), 0 0 6px rgba(45,212,191,0.2);
+      transform:translateY(-2px);
+      color:#fff;
+    }
+
+    .btn:hover::before{
+      opacity:1;
+    }
+
+    .btn:active{
+      transform:translateY(0px);
+    }
+
+    .btn-secondary{
+      border-color:rgba(45,212,191,0.25);
+      color:var(--muted);
+    }
+
+    .btn-secondary:hover{
+      border-color:rgba(45,212,191,0.7);
+      color:#fff;
+    }
+
+    /* TAG LINK */
+
+    a.tag{
+      cursor:pointer;
+      transition:all 0.25s ease;
+    }
+
+    a.tag:hover{
+      background:rgba(45,212,191,0.18);
+      border-color:rgba(45,212,191,0.7);
+      box-shadow:0 0 14px rgba(45,212,191,0.25);
+    }
+
+    /* CLICKABLE H2 */
+
+    .project-title-link{
+      text-decoration:none;
+      color:inherit;
+      transition:color 0.2s ease;
+    }
+
+    .project-title-link:hover{
+      color:var(--accent);
+    }
+
+    /* SKILLS */
+
+    .skills-title{
+      margin-bottom:40px;
+    }
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:24px;
+    }
+
+    .skill-card{
+      padding:30px;
+      transition:0.3s ease;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(45,212,191,0.3);
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:50px 0;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px){
+      .hero-card,
+      .project-card,
+      .reverse{
+        grid-template-columns:1fr;
+      }
+      .hero-card{
+        padding:35px;
+      }
+      .project-card{
+        padding:30px;
+      }
+      .hero-image{
+        max-width:420px;
+        margin:auto;
+      }
+      h1{
+        font-size:3.2rem;
+      }
+    }
+
+    @media(max-width:768px){
+      section{
+        padding:70px 0;
+      }
+      h1{
+        font-size:2.5rem;
+      }
+      h2{
+        font-size:2rem;
+      }
+      .contact-box{
+        grid-template-columns:1fr;
+      }
+      .skills-grid{
+        grid-template-columns:1fr;
+      }
+      .beacon-grid{
+        grid-template-columns:1fr;
+      }
+      .beacon-grid img:first-child{
+        grid-column:auto;
+      }
+      .project-image img{
+        max-height:none;
+      }
+    }
+
+    @media(max-width:500px){
+      .hero-card{
+        padding:25px;
+      }
+      .project-card{
+        padding:22px;
+      }
+      h1{
+        font-size:2.1rem;
+      }
+      .hero-subtitle{
+        font-size:1rem;
+      }
+      p{
+        font-size:0.95rem;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero-card glass">
+
+        <div class="hero-image">
+          <img src="profile.jpg" alt="Adithyan U">
+        </div>
+
+        <div class="hero-content">
+
+          <div class="tag">Portfolio 2026</div>
+
+          <h1>Adithyan U</h1>
+
+          <div class="hero-subtitle">
+            Computer Science Engineering Student | Robotics &amp; AI Enthusiast
+          </div>
+
+          <div class="location">
+            📍 Palakkad, Kerala, India
+          </div>
+
+          <p>
+            Passionate about robotics, embedded AI systems, disaster-response technology, and software-to-hardware integration for real-world deployment.
+          </p>
+
+          <div class="contact-box">
+
+            <a class="contact-item" href="mailto:adithyan27602@gmail.com">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">adithyan27602@gmail.com</span>
+            </a>
+
+            <a class="contact-item" href="tel:+918714227602">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">+91 8714227602</span>
+            </a>
+
+            <div class="contact-item" style="cursor:default;">
+              <span class="contact-label">Location</span>
+              <span class="contact-value">Palakkad, Kerala, India</span>
+            </div>
+
+            <a class="contact-item" href="https://www.linkedin.com/in/adithyan-u/" target="_blank" rel="noopener">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">linkedin.com/in/adithyan-u</span>
+            </a>
+
+            <a class="contact-item" href="https://github.com/adithyan-u-DEV" target="_blank" rel="noopener">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/adithyan-u-DEV</span>
+            </a>
+
+            <a class="contact-item" href="https://dribbble.com/ad7kichu" target="_blank" rel="noopener">
+              <span class="contact-label">Dribbble</span>
+              <span class="contact-value">dribbble.com/ad7kichu</span>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ASAR -->
+
+  <section>
+    <div class="container">
+
+      <a class="tag" href="https://www.linkedin.com/posts/adithyan-u_robotics-jecc-yukthi2026-ugcPost-7447229902250057728--y4D/" target="_blank" rel="noopener">
+        WINNER — PEOPLE'S CHOICE AWARD, YUKTHI 2026
+      </a>
+
+      <div class="project-card glass">
+
+        <div class="project-image">
+          <a class="img-link" href="https://www.linkedin.com/posts/adithyan-u_robotics-jecc-yukthi2026-ugcPost-7447229902250057728--y4D/" target="_blank" rel="noopener">
+            <img src="asar-rover.jpg.jpeg" alt="ASAR Rover">
+          </a>
+        </div>
+
+        <div class="project-content">
+
+          <h2>
+            <a class="project-title-link" href="https://www.linkedin.com/posts/adithyan-u_robotics-jecc-yukthi2026-ugcPost-7447229902250057728--y4D/" target="_blank" rel="noopener">
+              Disaster-Relief Rover: AI-Powered Autonomous Navigation
+            </a>
+          </h2>
+
+          <p>
+            <strong>Role</strong><br>
+            Software Architecture &amp; Hardware Integration
+          </p>
+
+          <p>
+            <strong>The Goal</strong><br>
+            Build the "brain" for a mobile disaster-relief rover capable of identifying and tracking individuals in hazardous zones.
+          </p>
+
+          <div class="tech-stack">
+            <span>Raspberry Pi</span>
+            <span>Python</span>
+            <span>OpenCV</span>
+            <span>TensorFlow</span>
+          </div>
+
+          <p>
+            <strong>The Software-to-Hardware Bridge</strong><br>
+            Engineered the integration logic directly on the Raspberry Pi. The onboard AI processes the camera feed to detect humans, and the Python scripts instantly translate that spatial data into physical motor control for autonomous navigation — entirely without a secondary microcontroller.
+          </p>
+
+          <div class="btn-group">
+            <a class="btn" href="https://www.linkedin.com/posts/adithyan-u_robotics-jecc-yukthi2026-ugcPost-7447229902250057728--y4D/" target="_blank" rel="noopener">
+              ↗ View Project
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- YUKTHI -->
+
+  <section>
+    <div class="container">
+
+      <div class="project-card reverse glass">
+
+        <div class="project-content">
+
+          <div class="tag">
+            YUKTHI 2026 — TECHNICAL DEEP DIVE
+          </div>
+
+          <h2>Engineering for Real-World Disaster Scenarios</h2>
+
+          <ul>
+
+            <li>
+              <strong>Real-World Constraints</strong><br>
+              Collaborated directly with local fire station officers to understand the strict operational requirements of disaster robotics.
+            </li>
+
+            <li>
+              <strong>Manual Override Protocols</strong><br>
+              Wrote secure failsafe logic allowing human operators to instantly bypass the autonomous AI and take full remote control of the rover during critical, high-risk deployments.
+            </li>
+
+            <li>
+              <strong>Digital Mapping</strong><br>
+              Developed and integrated real-time digital mapping features to process environmental data and assist rescue teams in efficient route planning.
+            </li>
+
+          </ul>
+
+        </div>
+
+        <div class="project-image">
+          <img src="asar-vision.jpg.jpeg" alt="ASAR Vision">
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- K9 -->
+
+  <section>
+    <div class="container">
+
+      <div class="project-card glass">
+
+        <div class="project-image">
+          <img src="k9-robot.jpg.jpeg" alt="K9 Robot">
+        </div>
+
+        <div class="project-content">
+
+          <h2>K9 Autonomous Surveillance Robot</h2>
+
+          <p>
+            The goal of this project was to develop a dynamic, autonomous indoor patrolling system capable of operating in unpredictable environments.
+          </p>
+
+          <div class="tech-stack">
+            <span>Raspberry Pi</span>
+            <span>Python</span>
+            <span>OpenCV</span>
+          </div>
+
+          <p>
+            <strong>Visual Processing</strong><br>
+            Engineered the software architecture to process optical sensor feeds in real-time, executing continuous facial recognition and human tracking within its operational area.
+          </p>
+
+          <p>
+            <strong>Dynamic Avoidance</strong><br>
+            Translated software-based spatial detection algorithms into instantaneous physical motor responses, allowing the robot to autonomously avoid obstacles while navigating unpredictable indoor environments.
+          </p>
+
+          <div class="btn-group">
+            <a class="btn" href="https://www.linkedin.com/posts/adithyan-u_miniproject-surveillancerobot-homesecurity-ugcPost-7341036941909401600-1Prw/" target="_blank" rel="noopener">
+              ↗ View Project
+            </a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/posts/adithyan-u_projectdemo-miniproject-surveillancerobot-ugcPost-7341039055142383617-scn8/" target="_blank" rel="noopener">
+              ▶ Watch Demo
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BEACON -->
+
+  <section>
+    <div class="container">
+
+      <a class="tag" href="https://www.linkedin.com/posts/adithyan-u_sankalphackathon-waterbeacons-beaconapp-ugcPost-7468595782133129216-FW1q/" target="_blank" rel="noopener">
+        FINALIST — SANKALP HACKATHON 2025
+      </a>
+
+      <div class="project-card reverse glass">
+
+        <div class="project-content">
+
+          <h2>
+            <a class="project-title-link" href="https://www.linkedin.com/posts/adithyan-u_sankalphackathon-waterbeacons-beaconapp-ugcPost-7468595782133129216-FW1q/" target="_blank" rel="noopener">
+              Beacon – Offline Flood Relief Communication
+            </a>
+          </h2>
+
+          <p>
+            <strong>Role</strong><br>
+            UI/UX Design &amp; Network Logic
+          </p>
+
+          <p>
+            <strong>The Goal</strong><br>
+            Ensure emergency communication during complete network outages using decentralized technology.
+          </p>
+
+          <div class="tech-stack">
+            <span>Flutter</span>
+            <span>Dart</span>
+            <span>Bluetooth Low Energy (BLE)</span>
+          </div>
+
+          <p>
+            <strong>Mesh Networking</strong><br>
+            Optimized BLE device discovery algorithms to rapidly form a peer-to-peer mesh network between devices.
+          </p>
+
+          <p>
+            <strong>User Experience</strong><br>
+            Designed the frontend interface to be highly intuitive during high-stress disaster scenarios, proving the ability to bridge complex backend communication protocols with accessible user design.
+          </p>
+
+          <div class="btn-group">
+            <a class="btn" href="https://www.linkedin.com/posts/adithyan-u_sankalphackathon-waterbeacons-beaconapp-ugcPost-7468595782133129216-FW1q/" target="_blank" rel="noopener">
+              ↗ View Project
+            </a>
+          </div>
+
+        </div>
+
+        <div class="beacon-grid">
+
+          <a class="img-link" href="https://www.linkedin.com/posts/adithyan-u_sankalphackathon-waterbeacons-beaconapp-ugcPost-7468595782133129216-FW1q/" target="_blank" rel="noopener" style="grid-column:1 / span 2;">
+            <img src="beacon-logo.jpg.png" alt="Beacon Logo" style="max-height:340px;object-fit:contain;padding:18px;margin:auto;">
+          </a>
+
+          <a class="img-link" href="https://www.linkedin.com/posts/adithyan-u_sankalphackathon-waterbeacons-beaconapp-ugcPost-7468595782133129216-FW1q/" target="_blank" rel="noopener">
+            <img src="beacon-screens-1.jpg.png" alt="Beacon Screen 1" style="max-height:320px;object-fit:contain;padding:10px;">
+          </a>
+
+          <a class="img-link" href="https://www.linkedin.com/posts/adithyan-u_sankalphackathon-waterbeacons-beaconapp-ugcPost-7468595782133129216-FW1q/" target="_blank" rel="noopener">
+            <img src="beacon-screens-2.jpg.png" alt="Beacon Screen 2" style="max-height:320px;object-fit:contain;padding:10px;">
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section>
+    <div class="container">
+
+      <h2 class="skills-title">
+        Skills &amp; Technologies at a Glance
+      </h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-card glass">
+          <h3>Robotics &amp; AI</h3>
+          <p>
+            Raspberry Pi, TensorFlow, OpenCV — building intelligent autonomous systems for real-world deployment.
+          </p>
+        </div>
+
+        <div class="skill-card glass">
+          <h3>Software Development</h3>
+          <p>
+            Python, Flutter, Dart — from backend logic to polished frontend interfaces.
+          </p>
+        </div>
+
+        <div class="skill-card glass">
+          <h3>Networking &amp; IoT</h3>
+          <p>
+            Bluetooth Low Energy, mesh networking, hardware-software integration on embedded platforms.
+          </p>
+        </div>
+
+        <div class="skill-card glass">
+          <h3>UI/UX Design</h3>
+          <p>
+            Human-centered design for high-stress environments, bridging complex protocols with intuitive interfaces.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+      <p>
+        © 2026 Adithyan U — Robotics • AI • Embedded Systems
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
